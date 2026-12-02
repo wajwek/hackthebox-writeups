@@ -1,0 +1,28 @@
+# Konfiguracja lokalna i dane dostępowe
+.obsidian/
+.agents/
+.codex/
+.aws/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.ovpn
+
+# Artefakty laboratoryjne, zrzuty ruchu i archiwa
+*.pcap
+*.pcapng
+*.cap
+*.dmp
+*.bin
+*.exe
+*.iso
+*.zip
+*.7z
+*.rar
+*.tar
+*.tar.gz
+*.tgz
+wordlists/
+rockyou.txt
