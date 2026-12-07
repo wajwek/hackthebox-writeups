@@ -2,7 +2,7 @@
 
 W tym repozytorium zbieram writeupy maszyn i zadań (Sherlocks) z Hack The Box. Opisuję rozwiązania krok po kroku, z poleceniami i zrzutami ekranu.
 
-## Maszynki
+## Maszyny
 
 - [Cap](Maszynki/Cap/Write-up%20maszyny%20Cap.md)
 
