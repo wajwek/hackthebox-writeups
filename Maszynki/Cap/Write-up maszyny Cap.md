@@ -13,7 +13,7 @@
 
 **Wynik skanowania**:
 
-![900](Images/Pasted%20image%2020261202140247.png)
+![900](Images/image_1.png)
 
 **Otwarte porty:**
 
@@ -27,23 +27,23 @@
 
 1. **Rekonesans strony internetowej:**
 
-   ![900](Images/Pasted%20image%2020261202140900.png)
+   ![900](Images/image_2.png)
 
 2. **W jednej z zakładek na stronie znajdujemy zawartość do pobrania:**
 
-   ![900](Images/Pasted%20image%2020261202185531.png)
+   ![900](Images/image_3.png)
 
 ## 3. Sprawdzenie pobranego pliku PCAP
 
 **Pobrany plik ma rozszerzenie `pcap`**, więc używamy programu *wireshark* do analizy. Pobrany plik niestety jest pusty, zawiera jedynie `24` bajty - czyli tyle co standardowy nagłówek pliku `pcap`.  Jednak zauważamy, że pobrany plik ma związek z numerem podanym na końcu `url`.
 
-![620](Images/Pasted%20image%2020261202190106.png)
+![620](Images/image_4.png)
 
 ## 4. Wykorzystanie podatności IDOR
 
 Wykorzystujemy podatność **IDOR** (_Insecure Direct Object Reference_), polegającą na braku weryfikacji uprawnień po stronie serwera podczas odwoływania się do obiektów za pomocą identyfikatorów przesyłanych przez użytkownika. Zmieniamy numer z końca `url` w pasku wyszukiwania z `1` na `0` (co odpowiada identyfikatorowi użytkownika `root` w systemie Linux), dzięki temu możemy pobrać inny plik:
 
-![950](Images/Pasted%20image%2020261202190911.png)
+![950](Images/image_5.png)
 
 Dodatkowo widzimy, że w porównaniu do ostatniego, plik `pcap` nie jest pusty, ponieważ zawiera `9,7` KB.
 
@@ -51,7 +51,7 @@ Dodatkowo widzimy, że w porównaniu do ostatniego, plik `pcap` nie jest pusty, 
 
 **Analizujemy plik** w programie *wireshark*:
 
-![1100](Images/Pasted%20image%2020261202191539.png)
+![1100](Images/image_6.png)
 
 W pliku `0.pcap` wykrywamy wykorzystanie protokołu **FTP** (*File Transfer Protocol*), dzięki temu jesteśmy w stanie ustalić dane logowanie, które użytkownik `nathan` użył, aby skorzystać z usługi (pamiętamy, że wstępnie `nmap` wykrył m.in. otwarty port 21 czyli właśnie FTP).
 
@@ -62,7 +62,7 @@ W pliku `0.pcap` wykrywamy wykorzystanie protokołu **FTP** (*File Transfer Prot
 
 Wykorzystujemy dane logowania pozyskane z wykorzystanej podatności **IDOR** oraz pliku `pcap` zawierającego transmisję **FTP** z ostatnim z 3 otwartych portów, czyli **SSH** (*Secure Shell*) na porcie `22`:
 
-![680](Images/Pasted%20image%2020261202192848.png)
+![680](Images/image_7.png)
 
 Udało nam się zalogować jako `nathan` z użyciem hasła znalezionego w transmisji **FTP**.
 
@@ -70,13 +70,13 @@ Udało nam się zalogować jako `nathan` z użyciem hasła znalezionego w transm
 
 **Udaje nam się zdobyć flagę użytkownika:**
 
-![472](Images/Pasted%20image%2020261202193343.png)
+![472](Images/image_8.png)
 
 ## 8. Sprawdzenie uprawnień plików
 
 Sprawdzamy czy nasz użytkownik posiada jakieś **niestandardowe uprawnienia do plików w systemie**, w tym celu wykorzystamy `getcap` (skrót od *get capabilities*) z flagą `r` czyli rekurencyjnie po wszystkich katalogach pod katalogiem głównym `/`, błędy lub nieudane próby przekierowujemy do kosza `2>/dev/null`:
 
-![1050](Images/Pasted%20image%2020261202193759.png)
+![1050](Images/image_9.png)
 
 **Udaje nam się znaleźć zwiększone uprawnienia do interpretera Pythona:**
 
@@ -90,7 +90,7 @@ Sprawdzamy czy nasz użytkownik posiada jakieś **niestandardowe uprawnienia do 
 
 Wykorzystujemy znalezione niestandardowe uprawnienia dla Pythona, konkretnie `setuid`, co pozwoli nam na **eskalację uprawnień**. W tym celu piszemy prosty skrypt w Pythonie:
 
-![490](Images/Pasted%20image%2020261202200911.png)
+![490](Images/image_10.png)
 
 **Komendy:**
 
@@ -100,7 +100,7 @@ Wykorzystujemy znalezione niestandardowe uprawnienia dla Pythona, konkretnie `se
 
 **Wykonujemy skrypt:**
 
-![480](Images/Pasted%20image%2020261202201932.png)
+![480](Images/image_11.png)
 
 Udało nam się uruchomić podpowłokę `bash` (`PID`: `12296`) z użyciem konta `root` (`uid`: `0`)
 
@@ -108,4 +108,4 @@ Udało nam się uruchomić podpowłokę `bash` (`PID`: `12296`) z użyciem konta
 
 **Wykorzystujemy dostęp do konta `root`**, aby zlokalizować flagę i zrootować maszynę (znaleźć flagę `root-a`):
 
-![510](Images/Pasted%20image%2020261202203342.png)
+![510](Images/image_12.png)
