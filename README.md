@@ -14,7 +14,7 @@ Writeupy publikuję po przejściu maszyny lub zadania na status `Retired`.
 | --- | --- | --- | --- |
 | SaSync | Sherlock | 14.12.2026 | Czeka na status `Retired` |
 
-## Maszyny
+## Maszynki
 
 - [Cap](Maszynki/Cap/Write-up%20maszyny%20Cap.md)
 
