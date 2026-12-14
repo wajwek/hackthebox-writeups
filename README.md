@@ -18,9 +18,9 @@ Writeupy publikuję po przejściu maszyny lub zadania na status `Retired`.
 
 - [Cap](Maszynki/Cap/Write-up%20maszyny%20Cap.md)
 
-## Sherlock
+## Sherlocki
 
-- [Brutus](Sherlock/Brutus/Write-up%20zadania%20Brutus.md)
-- [dOOMs Day](Sherlock/dOOMs%20Day/Write-up%20zadania%20dOOMs%20Day.md)
+- [Brutus](Sherlocki/Brutus/Write-up%20zadania%20Brutus.md)
+- [dOOMs Day](Sherlocki/dOOMs%20Day/Write-up%20zadania%20dOOMs%20Day.md)
 - SaSync
-- [Unit42](Sherlock/Unit42/Write-up%20zadania%20Unit42.md)
+- [Unit42](Sherlocki/Unit42/Write-up%20zadania%20Unit42.md)
